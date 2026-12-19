@@ -1,75 +1,55 @@
-**HR Data Quality & Migration Validation Dashboard**
+# HR Data Quality & Migration Validation
 
-**Business Problem**
+**Business impact:** SQL validation checks and a Power BI dashboard that test whether HR data is accurate and complete enough to migrate to a new system.
 
-An HR data migration required validation to ensure employee data was accurately transferred from the source system to the target environment. The objective was to identify data quality issues, validate business rules, and confirm migration readiness before reporting and analytics consumption.
+![Dashboard Preview](Dashboard.png)
 
-**Tools Used**
+## Business Problem
+Before an HR data migration goes live, the data must be checked for duplicates, missing values, invalid entries, and mismatches between the source and target systems. Errors that reach production can cause payroll and reporting problems.
 
-•	SQL (SQLite)
+## Approach
+1. Loaded the source and target HR data into SQLite
+2. Wrote SQL checks for each data quality rule
+3. Reconciled record counts between source and target
+4. Summarized the results in a Power BI dashboard
 
-•	Power BI
+## Validation Checks and Results
 
-•	Excel
+| Check | Rule | Result |
+|---|---|---|
+| Duplicate employee IDs | Each Employee ID must be unique | 1 issue found (E1003) |
+| Missing employee data | Name must not be blank | 1 issue found (E1017) |
+| Salary validation | Salary must be present and above zero | Passed |
+| Employment status | Status must be a valid value | Passed |
+| Future hire dates | Hire date must not be after today | Passed |
+| Record reconciliation | Source and target counts must match | Passed |
 
-**Validation Checks Performed**
+## Example Query
+```sql
+-- Duplicate Employee ID detection
+SELECT employee_id, COUNT(*) AS occurrences
+FROM employees
+GROUP BY employee_id
+HAVING COUNT(*) > 1;
+```
 
-•	Duplicate Employee ID Detection
+## Findings and Recommendations
+- Remove or merge the duplicate record for E1003 before go-live.
+- Obtain the missing name for E1017 from the source system and correct it.
+- Re-run the full validation suite after fixes and confirm zero exceptions before deployment.
+- Overall, the dataset is close to migration-ready once the two issues are resolved.
 
-•	Missing Employee Name Validation
+## Tools
+SQL (SQLite) · Power BI · Excel
 
-•	Salary Validation
+## Files
+- `SQL_Validation_Queries.sql`: all validation queries (rename the .txt to .sql)
+- `HR Data.txt`: sample HR data
+- `HR Data Quality & Migration Validation Dashboard.pbix`: Power BI dashboard
+- `Dashboard.png`: dashboard preview
 
-•	Employment Status Validation
-
-•	Future Hire Date Validation
-
-•	Record Count Reconciliation
-
-**Key Findings**
-
-•	Identified 1 duplicate employee record (Employee ID: E1003).
-
-•	Identified 1 employee record with a missing employee name (Employee ID: E1017).
-
-•	Successfully reconciled source and target employee record counts.
-
-•	No salary validation issues detected.
-
-•	No invalid employment statuses detected.
-
-•	No future hire date anomalies detected.
-
-**Dashboard Features**
-
-•	Source vs Target Record Monitoring
-
-•	Data Quality KPI Tracking
-
-•	Validation Findings Summary
-
-•	Department Analysis
-
-•	Employment Status Distribution
-
-•	Salary Analysis by Department
-
-**Skills Demonstrated**
-
-•	SQL Querying
-
-•	Data Quality Assessment
-
-•	Data Validation
-
-•	Data Reconciliation
-
-•	HR Data Analysis
-
-•	Power BI Dashboard Development
-
-•	Business Reporting
-
+## Skills Demonstrated
+Data quality assessment · Data validation · Data reconciliation · SQL · Power BI reporting · HR analytics
 **Dashboard Preview**
 
 <img width="1116" height="603" alt="Dashboard" src="https://github.com/user-attachments/assets/64db242d-f020-4bb7-9347-a8dd9d5f21c7" />
