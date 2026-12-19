@@ -50,10 +50,3 @@ SQL (SQLite) · Power BI · Excel
 
 ## Skills Demonstrated
 Data quality assessment · Data validation · Data reconciliation · SQL · Power BI reporting · HR analytics
-**Dashboard Preview**
-
-<img width="1116" height="603" alt="Dashboard" src="https://github.com/user-attachments/assets/64db242d-f020-4bb7-9347-a8dd9d5f21c7" />
-
-**Business Impact**
-
-This project demonstrates how structured validation and reconciliation processes can identify data quality risks before deployment, helping improve reporting accuracy and migration reliability.
